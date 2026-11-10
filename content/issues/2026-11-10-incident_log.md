@@ -1,5 +1,5 @@
 ---
-title: Delay in log ingestion — no impact on protection
+title: Degraded log viewing — no impact on protection
 date: 2026-11-10T10:20:00+02:00
 informational: false
 affected:
