@@ -6,7 +6,8 @@ affected:
     - Console
 section: issue
 severity: disrupted
-resolved: false
+resolved: true
+resolvedWhen: 2026-11-10T15:00:00+02:00
 
 ---
 Dear Customer, Dear Partner,
