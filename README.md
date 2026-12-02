@@ -1,6 +1,36 @@
 # UBIKA service status page
 
-Repo for https://status.ubika.io
+Repo for https://status.ubika.io: a [Hugo](https://gohugo.io/) site using the
+[cState](https://github.com/cstate/cstate) theme (git submodule in
+`themes/cstate`). Pushing to `main` builds and deploys it to GitHub Pages
+(`.github/workflows/hugo.yaml`).
+
+## Publishing an incident or maintenance
+
+1. Create `content/issues/YYYY-MM-DD-<slug>.md`.
+2. Fill the front matter (components are defined in `config.yml`):
+
+   ```yaml
+   ---
+   title: Degraded log viewing — no impact on protection
+   date: 2026-11-10T10:20:00+02:00   # close to the real publication time
+   section: issue                    # always "issue"
+   severity: disrupted               # notice | disrupted | down
+   informational: false              # true for planned maintenance / notices
+   affected:                         # names from config.yml
+     - Console                       # Console, API, Runtime, ...
+   resolved: false                   # true once over
+   resolvedWhen: 2026-11-10T15:00:00+02:00   # set when resolved
+   ---
+   ```
+
+3. Write the body, then add updates below it. Mark the end of the incident
+   with `resolved: true` and `resolvedWhen`.
+4. Run `make serve` to preview, then push (PR for review, `main` to deploy).
+
+Existing files in `content/issues/` are good templates, e.g.
+`2026-11-10-incident_log.md` (incident) and
+`2026-11-16-maintenance-keycloak.md` (maintenance with follow-up).
 
 ## Internal e-mail notifications
 
@@ -36,6 +66,12 @@ make check   # build + validate public/index.xml (RSS feed used by the e-mail fl
 ```
 
 Requirements: `make`, `curl`, `tar`, `git`, `python3` (feed validation).
+After a plain `git clone`, run `git submodule update --init` (or clone with
+`--recursive`); `make build` and `make serve` do it automatically if the theme
+is missing.
+
+`make check` fails if the feed is not valid XML, has no `<item>`, or has no
+`status:` category. CI runs the same checks.
 
 ### Upgrading Hugo or the cState theme
 
@@ -50,3 +86,8 @@ Requirements: `make`, `curl`, `tar`, `git`, `python3` (feed validation).
 4. Push a branch and open a pull request: the workflow builds the site without
    deploying it, and the `github-pages` artifact of the run can be downloaded
    and served locally as a preview. Deployment only happens on `main`.
+
+## Other files
+
+- `vercel.json`: CORS headers (`GET`/`OPTIONS` from any origin) for hosts that
+  read it.
